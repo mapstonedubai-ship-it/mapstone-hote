@@ -1,0 +1,83 @@
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-8rem)]">
+  
+  <!-- Task List -->
+  <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+    <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+      <h2 class="text-xl font-bold text-slate-800">Cleaning & Maintenance</h2>
+      <div class="flex gap-2">
+        <button class="text-xs font-bold text-slate-500 hover:bg-slate-100 px-3 py-1 rounded-full transition">All</button>
+        <button class="text-xs font-bold text-white bg-slate-900 px-3 py-1 rounded-full shadow-sm transition">Pending</button>
+      </div>
+    </div>
+    
+    <div class="overflow-y-auto p-4 space-y-3">
+      @for (task of dataService.tasks(); track task.id) {
+        <div class="flex items-center gap-4 p-4 rounded-xl border border-slate-100 bg-white hover:shadow-md transition-all group">
+          <button (click)="toggleTask(task.id, task.status)"
+            [class]="'w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ' + 
+            (task.status === 'Done' ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-brand-500')">
+            @if (task.status === 'Done') { <span class="material-icons-round text-sm">check</span> }
+          </button>
+
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span [class]="'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ' + 
+                (task.type === 'Cleaning' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700')">
+                {{task.type}}
+              </span>
+              <span [class]="'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ' + 
+                (task.priority === 'High' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-500')">
+                {{task.priority}} Priority
+              </span>
+            </div>
+            <h3 class="font-bold text-slate-800" [class.line-through]="task.status === 'Done'" [class.text-slate-400]="task.status === 'Done'">
+              {{task.description}}
+            </h3>
+            <p class="text-sm text-slate-500">{{getPropertyName(task.propertyId)}} • Assigned to {{task.assignedTo}}</p>
+          </div>
+
+          <div class="text-right">
+             <p class="text-sm font-bold text-slate-700">{{task.date | date:'MMM d'}}</p>
+             <p class="text-xs text-slate-400">Due Date</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Team Status / Quick Assign -->
+  <div class="space-y-6">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+      <h3 class="font-bold text-slate-800 mb-4">Team Availability</h3>
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">SA</div>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-800">Staff A</p>
+            <p class="text-xs text-slate-500">Cleaning Specialist</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">TB</div>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-800">Tech B</p>
+            <p class="text-xs text-slate-500">Maintenance</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl shadow-lg p-6 text-white">
+       <h3 class="font-bold text-lg mb-2">Automated Scheduling</h3>
+       <p class="text-slate-300 text-sm mb-4">Cleaning tasks are automatically created when a guest checks out.</p>
+       <div class="flex items-center gap-2 text-xs text-brand-400 font-mono">
+         <span class="material-icons-round text-sm">check_circle</span>
+         System Active
+       </div>
+    </div>
+  </div>
+
+</div>

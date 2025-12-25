@@ -1,0 +1,49 @@
+
+<div class="space-y-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <h2 class="text-2xl font-bold text-slate-800">Properties</h2>
+      <p class="text-slate-500 text-sm">Manage your portfolio of holiday homes</p>
+    </div>
+    <button class="bg-slate-900 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-slate-800 transition shadow-lg">
+      <span class="material-icons-round">add</span>
+      <span>Add Property</span>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    @for (property of dataService.properties(); track property.id) {
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow group">
+        <div class="relative h-48 bg-slate-200">
+          <img [ngSrc]="property.img" width="400" height="300" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" [alt]="property.name">
+          <div class="absolute top-3 right-3">
+            <span [class]="'px-2 py-1 rounded text-xs font-bold shadow-sm ' + 
+              (property.status === 'Active' ? 'bg-emerald-500 text-white' : 'bg-slate-500 text-white')">
+              {{property.status}}
+            </span>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg text-slate-800 truncate">{{property.name}}</h3>
+          <p class="text-sm text-slate-500 mb-3">{{property.address}}</p>
+          
+          <div class="grid grid-cols-2 gap-4 mb-4 text-xs text-slate-600">
+            <div class="flex items-center gap-1">
+              <span class="material-icons-round text-base text-brand-500">meeting_room</span>
+              <span>{{property.type}}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="material-icons-round text-base text-brand-500">person_outline</span>
+              <span>{{property.owner.split(' ')[0]}}</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+             <span class="text-xs font-mono text-slate-400">{{property.unitRef}}</span>
+             <button class="text-brand-600 text-sm font-medium hover:underline">View Details</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

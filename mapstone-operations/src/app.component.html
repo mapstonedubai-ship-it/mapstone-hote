@@ -1,0 +1,58 @@
+
+<div class="flex h-screen bg-slate-50 font-sans">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl z-20">
+    <div class="p-6 border-b border-slate-700">
+      <h1 class="text-2xl font-serif text-brand-400 tracking-wide">MAPSTONE</h1>
+      <p class="text-xs text-slate-400 uppercase tracking-widest mt-1">Holiday Homes</p>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-4">
+      <ul class="space-y-1 px-3">
+        @for (item of menuItems; track item.label) {
+          <li>
+            <a [routerLink]="item.route" 
+               routerLinkActive="bg-brand-600 text-white shadow-md"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all group">
+              <span class="material-icons-round text-xl group-hover:text-brand-400 transition-colors">{{item.icon}}</span>
+              <span class="font-medium">{{item.label}}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="p-4 border-t border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-slate-900 font-bold">
+          AD
+        </div>
+        <div>
+          <p class="text-sm font-medium text-white">Admin User</p>
+          <p class="text-xs text-slate-400">admin@mapstone.ae</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col overflow-hidden relative">
+    <!-- Top Header -->
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-10">
+      <h2 class="text-xl font-semibold text-slate-800">Overview</h2>
+      <div class="flex items-center gap-4">
+        <button class="p-2 text-slate-500 hover:text-brand-600 hover:bg-slate-50 rounded-full transition">
+          <span class="material-icons-round">notifications</span>
+        </button>
+        <button class="p-2 text-slate-500 hover:text-brand-600 hover:bg-slate-50 rounded-full transition">
+          <span class="material-icons-round">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50 scroll-smooth">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,157 @@
+
+<div class="space-y-6">
+  
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    @for (stat of stats(); track stat.label) {
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex items-center justify-between hover:shadow-md transition-shadow">
+        <div>
+          <p class="text-sm font-medium text-slate-500">{{stat.label}}</p>
+          <p class="text-2xl font-bold text-slate-800 mt-1">
+            @if (stat.label === 'Total Revenue') {
+              {{stat.value | currency:'AED':'symbol':'1.0-0'}}
+            } @else {
+              {{stat.value}}
+            }
+          </p>
+        </div>
+        <div [class]="stat.color + ' text-white p-3 rounded-lg shadow-sm'">
+          <span class="material-icons-round">{{stat.icon}}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Today's Activity -->
+    <div class="lg:col-span-2 space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+          <h3 class="text-lg font-bold text-slate-800">Today's Activity</h3>
+          <span class="text-sm text-slate-400">{{today | date:'fullDate'}}</span>
+        </div>
+        
+        <div class="p-6">
+          <div class="mb-6">
+            <h4 class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Arrivals
+            </h4>
+            @if (todaysArrivals().length === 0) {
+              <p class="text-sm text-slate-400 italic">No arrivals today.</p>
+            }
+            <div class="space-y-3">
+              @for (booking of todaysArrivals(); track booking.id) {
+                <div class="flex items-center justify-between p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+                  <div class="flex items-center gap-3">
+                    <span class="material-icons-round text-emerald-600">flight_land</span>
+                    <div>
+                      <p class="font-medium text-slate-800">{{booking.guestName}}</p>
+                      <p class="text-xs text-slate-500">{{getPropertyName(booking.propertyId)}}</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold px-2 py-1 bg-white rounded text-emerald-700">3:00 PM</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold text-rose-600 uppercase tracking-wider mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> Departures
+            </h4>
+            @if (todaysDepartures().length === 0) {
+              <p class="text-sm text-slate-400 italic">No departures today.</p>
+            }
+            <div class="space-y-3">
+              @for (booking of todaysDepartures(); track booking.id) {
+                <div class="flex items-center justify-between p-3 bg-rose-50 rounded-lg border border-rose-100">
+                  <div class="flex items-center gap-3">
+                    <span class="material-icons-round text-rose-600">flight_takeoff</span>
+                    <div>
+                      <p class="font-medium text-slate-800">{{booking.guestName}}</p>
+                      <p class="text-xs text-slate-500">{{getPropertyName(booking.propertyId)}}</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold px-2 py-1 bg-white rounded text-rose-700">11:00 AM</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Bookings Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="p-6 border-b border-slate-100">
+          <h3 class="text-lg font-bold text-slate-800">Recent Bookings</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-600">
+            <thead class="bg-slate-50 text-slate-900 font-semibold border-b border-slate-100">
+              <tr>
+                <th class="p-4">Guest</th>
+                <th class="p-4">Property</th>
+                <th class="p-4">Dates</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50">
+              @for (booking of recentBookings(); track booking.id) {
+                <tr class="hover:bg-slate-50 transition-colors">
+                  <td class="p-4 font-medium text-slate-800">{{booking.guestName}}</td>
+                  <td class="p-4">{{getPropertyName(booking.propertyId)}}</td>
+                  <td class="p-4">{{booking.checkIn | date:'shortDate'}} - {{booking.checkOut | date:'shortDate'}}</td>
+                  <td class="p-4">
+                    <span [class]="'px-2 py-1 rounded-full text-xs font-bold ' + 
+                      (booking.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-700' : 
+                       booking.status === 'Pending' ? 'bg-amber-100 text-amber-700' : 
+                       booking.status === 'Cancelled' ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700')">
+                      {{booking.status}}
+                    </span>
+                  </td>
+                  <td class="p-4 text-right font-medium">{{booking.totalAmount | currency:'AED':'symbol':'1.0-0'}}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions & Widgets -->
+    <div class="space-y-6">
+      <div class="bg-brand-600 rounded-xl shadow-lg p-6 text-white relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 opacity-10">
+          <span class="material-icons-round text-9xl">smart_toy</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2 relative z-10">Mapstone AI</h3>
+        <p class="text-brand-100 text-sm mb-4 relative z-10">Ask me about bookings, revenue, or compliance status.</p>
+        <a routerLink="/assistant" class="inline-flex items-center gap-2 bg-white text-brand-700 px-4 py-2 rounded-lg font-bold text-sm hover:bg-brand-50 transition relative z-10">
+          <span>Open Assistant</span>
+          <span class="material-icons-round text-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+        <h3 class="font-bold text-slate-800 mb-4">Quick Actions</h3>
+        <div class="space-y-3">
+          <button class="w-full flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-slate-600 hover:text-brand-700 transition">
+            <span class="material-icons-round">add_circle</span>
+            <span class="font-medium">New Booking</span>
+          </button>
+          <button class="w-full flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-slate-600 hover:text-brand-700 transition">
+            <span class="material-icons-round">cleaning_services</span>
+            <span class="font-medium">Schedule Clean</span>
+          </button>
+          <button class="w-full flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-slate-600 hover:text-brand-700 transition">
+            <span class="material-icons-round">build</span>
+            <span class="font-medium">Report Issue</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

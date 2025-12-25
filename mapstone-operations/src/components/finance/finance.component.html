@@ -1,0 +1,82 @@
+
+<div class="space-y-6">
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+      <p class="text-sm text-slate-500 font-medium">YTD Revenue</p>
+      <p class="text-3xl font-bold text-slate-800 mt-2">{{totalRevenue() | currency:'AED':'symbol':'1.0-0'}}</p>
+      <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded mt-2 inline-block">+12% vs last year</span>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+      <p class="text-sm text-slate-500 font-medium">YTD Expenses</p>
+      <p class="text-3xl font-bold text-slate-800 mt-2">{{totalExpenses() | currency:'AED':'symbol':'1.0-0'}}</p>
+      <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-1 rounded mt-2 inline-block">+5% vs last year</span>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+      <p class="text-sm text-slate-500 font-medium">Net Profit</p>
+      <p class="text-3xl font-bold text-brand-600 mt-2">{{netProfit() | currency:'AED':'symbol':'1.0-0'}}</p>
+      <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded mt-2 inline-block">Healthy Margin</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Revenue Chart (CSS only for robustness) -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+      <h3 class="font-bold text-slate-800 mb-6">Revenue vs Expenses</h3>
+      <div class="h-64 flex items-end gap-4 justify-between px-2">
+        @for (data of monthlyData; track data.month) {
+          <div class="flex flex-col items-center gap-2 group w-full">
+            <div class="w-full flex gap-1 items-end h-full justify-center">
+               <!-- Revenue Bar -->
+               <div class="w-4 bg-emerald-500 rounded-t transition-all hover:bg-emerald-400 relative group-hover:shadow-md" 
+                    [style.height.%]="getBarHeight(data.revenue)"></div>
+               <!-- Expense Bar -->
+               <div class="w-4 bg-rose-400 rounded-t transition-all hover:bg-rose-300 relative group-hover:shadow-md" 
+                    [style.height.%]="getBarHeight(data.expenses)"></div>
+            </div>
+            <span class="text-xs font-medium text-slate-500">{{data.month}}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="bg-white p-0 rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+      <div class="p-6 border-b border-slate-100">
+        <h3 class="font-bold text-slate-800">Recent Transactions</h3>
+      </div>
+      <table class="w-full text-sm text-left">
+        <tbody class="divide-y divide-slate-50">
+          <tr class="hover:bg-slate-50">
+            <td class="p-4">
+              <p class="font-bold text-slate-800">Payout - Airbnb</p>
+              <p class="text-xs text-slate-500">Booking #b1</p>
+            </td>
+            <td class="p-4 text-right text-emerald-600 font-bold">+ AED 5,200</td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+             <td class="p-4">
+               <p class="font-bold text-slate-800">Cleaning Supply Co.</p>
+               <p class="text-xs text-slate-500">Invoice #992</p>
+             </td>
+             <td class="p-4 text-right text-rose-500 font-bold">- AED 450</td>
+           </tr>
+           <tr class="hover:bg-slate-50">
+             <td class="p-4">
+               <p class="font-bold text-slate-800">Payout - Direct</p>
+               <p class="text-xs text-slate-500">Booking #b2</p>
+             </td>
+             <td class="p-4 text-right text-emerald-600 font-bold">+ AED 12,500</td>
+           </tr>
+           <tr class="hover:bg-slate-50">
+             <td class="p-4">
+               <p class="font-bold text-slate-800">DEWA (Utilities)</p>
+               <p class="text-xs text-slate-500">May 2024</p>
+             </td>
+             <td class="p-4 text-right text-rose-500 font-bold">- AED 1,200</td>
+           </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
